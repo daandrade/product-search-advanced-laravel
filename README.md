@@ -1,6 +1,6 @@
 # 🔍 Sistema de Busca Avançada com Laravel, Livewire e TailwindCSS
 
-Este projeto implementa um sistema robusto de busca combinada de produtos utilizando **Laravel 12**, **Livewire**, **TailwindCSS** e **Vite**. É uma solução moderna e elegante para filtragem de dados dinâmicos, com foco em performance, UX e boas práticas.
+Este projeto implementa um sistema robusto de busca combinada de produtos utilizando **Laravel 12**, **Livewire 3**, **TailwindCSS** e **Vite**. É uma solução moderna e elegante para filtragem de dados dinâmicos, com foco em performance, UX e boas práticas.
 
 ---
 
@@ -26,48 +26,113 @@ Este projeto implementa um sistema robusto de busca combinada de produtos utiliz
 
 ---
 
+## 🧠 Arquitetura
+
+- `app/Livewire/ProductSearch.php`: componente Livewire que centraliza o estado dos filtros (busca, categorias, marcas, preço, ordenação e paginação), com `queryString` para sincronizar os filtros com a URL e `WithPagination` para a paginação reativa.
+- `app/Models/Product.php`: modelo Eloquent com os relacionamentos de categoria e marca; a consulta é montada dinamicamente conforme os filtros ativos.
+- `resources/views/livewire/product-search.blade.php`: interface reativa em Blade + TailwindCSS, atualizada sem recarregar a página.
+- `database/factories` e `database/seeders`: geram dados de exemplo (produtos, categorias e marcas) para testar a busca.
+- `tests/Feature/ProductSearchTest.php`: testes automatizados do comportamento da busca e dos filtros.
+
+---
+
 ## 📦 Instalação
 
+### Pré-requisitos
+
+- Docker Desktop instalado e em execução
+- Git
+
 ### 1. Clone o repositório
+
 ```bash
-git clone https://git@github.com:daandrade/product-search-advanced-laravel.git
-cd laravel-livewire-filters
+git clone https://github.com/daandrade/product-search-advanced-laravel.git
+cd product-search-advanced-laravel
+```
 
-### 2. Configure o ambiente
+### 2. Instale as dependências do PHP
 
+```bash
+composer install
+```
+
+### 3. Configure o ambiente
+
+```bash
 cp .env.example .env
 ./vendor/bin/sail up -d
 ./vendor/bin/sail artisan key:generate
+```
 
-### 3. Instale dependências
+### 4. Instale as dependências do frontend
 
+```bash
 ./vendor/bin/sail npm install
 ./vendor/bin/sail npm run dev
+```
 
-### 4. Rode as migrations e seeds
+### 5. Rode as migrations e seeds
 
+```bash
 ./vendor/bin/sail artisan migrate --seed
+```
 
-🧪 Testes
+---
 
+## 🐳 Docker (Laravel Sail)
+
+Este projeto utiliza Laravel Sail, o ambiente de desenvolvimento oficial do Laravel baseado em Docker. Você não precisa instalar PHP, MySQL ou Node localmente — tudo roda em containers.
+
+## 🌐 Acesso à aplicação
+
+Após subir os containers, acesse:
+
+```
+http://localhost
+```
+
+Para rodar com o servidor embutido do Laravel:
+
+```bash
+php artisan serve
+```
+
+## 🧪 Testes
+
+```bash
 ./vendor/bin/sail artisan test --filter=ProductSearchTest
+```
 
+## 🧠 Conceitos aplicados
 
-🧠 Conceitos aplicados
--Paginação reativa com WithPagination
--Query binding com wire:model e debounce
--Uso de queryString para manter filtros na URL
--Separação de lógica e apresentação via componentes Livewire
--Responsividade nativa com Tailwind
+- Paginação reativa com WithPagination
+- Query binding com wire:model e debounce
+- Uso de queryString para manter filtros na URL
+- Separação de lógica e apresentação via componentes Livewire
+- Responsividade nativa com Tailwind
 
-✨ Melhorias Futuras
--Ordenação por colunas
--Exportação de resultados (CSV/Excel)
--Filtros adicionais (preço, status, data de criação)
--Versão com Vue 3 + Inertia.js
+## 📁 Estrutura do Projeto
 
-🧑‍💻 Autor
-Desenvolvido por Daniel Andrade
-Profissional com foco em back-end PHP/Laravel, entusiasta de clean code, testes e arquitetura de sistemas escaláveis.
+```
+app/
+├── Livewire/
+│   └── ProductSearch.php   # Componente Livewire da busca e dos filtros
+├── Models/
+│   └── Product.php          # Modelo Eloquent de produto
+database/
+├── factories/               # Factories de produtos, categorias e marcas
+└── seeders/                  # Seeds com dados de exemplo
+resources/views/livewire/
+└── product-search.blade.php # Interface da busca
+tests/Feature/
+└── ProductSearchTest.php    # Testes da busca e dos filtros
+```
 
+## ✨ Melhorias Futuras
 
+- Ordenação por colunas
+- Exportação de resultados (CSV/Excel)
+
+## 📄 Licença
+
+Este projeto está licenciado sob a licença MIT.
